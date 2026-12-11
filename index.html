@@ -1,32 +1,502 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Bridge Rush: Era Siege / 跨海狂潮</title>
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #08121e; color: #e6f0fa; font: 1rem/1.6 system-ui, sans-serif }
-    main { max-width: 42rem; margin: clamp(2rem, 9vh, 6rem) auto; padding: 1.5rem }
-    h1 { margin: 0 0 1.75rem; font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.15 }
-    h1 span { display: block; margin-top: .5rem; font-size: .6em; color: #ffe270 }
-    nav { display: grid; gap: .75rem }
-    a { color: #8edaff; text-underline-offset: .2em }
-    nav a { display: block; padding: .9rem 1.2rem; border: 1px solid #34506e; border-radius: .6rem; background: #111f31 }
-    a:hover { color: #ffe270 }
-    a:focus-visible { outline: 3px solid #ffe270; outline-offset: 3px }
-    footer { margin-top: 2rem }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Bridge Rush: Era Siege<span lang="zh-Hans">跨海狂潮</span></h1>
-    <nav aria-label="Game information">
-      <a href="./privacy.html">Privacy Policy · <span lang="zh-Hans">隐私政策</span></a>
-      <a href="./support.html">Support &amp; FAQ · <span lang="zh-Hans">游戏支持与常见问题</span></a>
-    </nav>
-    <footer>Contact · <span lang="zh-Hans">联系邮箱</span><br><a href="mailto:pony.dong.dev@gmail.com">pony.dong.dev@gmail.com</a></footer>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bridge Rush: Era Siege · 跨海狂潮 — Official iOS Page</title>
+    <meta
+      name="description"
+      content="Bridge Rush: Era Siege — Paid full-edition vertical bridge shooter for iPhone. 4 eras, 7 chapters, 21 stages, 7 multi-phase bosses, Endless Bridge, zero ads and zero in-app purchases."
+    />
+    <meta property="og:title" content="Bridge Rush: Era Siege · 跨海狂潮" />
+    <meta
+      property="og:description"
+      content="Zero forced ads, zero energy timers, zero microtransactions. Buy once ($6.99) and conquer all 4 eras across 21 handcrafted stages & Endless Bridge."
+    />
+    <meta property="og:image" content="https://ddy4633.github.io/bridge-rush-docs/media/icon.png" />
+    <link rel="icon" type="image/png" href="./media/icon.png" />
+    <style>
+      :root {
+        --bg: #07101b;
+        --bg-soft: #0f1d2e;
+        --card: #122338;
+        --border: #284260;
+        --text: #eaf2fb;
+        --muted: #98b4d0;
+        --gold: #ffe066;
+        --gold-deep: #e2a21b;
+        --cyan: #57c8ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 50% 0%, #152b45 0%, var(--bg) 62%);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+        line-height: 1.6;
+      }
+      a {
+        color: var(--cyan);
+      }
+      .wrap {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 20px 18px 64px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .brand-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: var(--gold);
+        text-decoration: none;
+        letter-spacing: 0.4px;
+      }
+      .brand-mini img {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      .lang-switch {
+        display: inline-flex;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 4px;
+      }
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lang-btn.active {
+        background: var(--gold);
+        color: #131a22;
+      }
+      .hero {
+        background: linear-gradient(180deg, rgba(22, 43, 68, 0.94), rgba(14, 27, 43, 0.96));
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px 24px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 24px;
+        align-items: center;
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      }
+      .hero-icon {
+        width: 124px;
+        height: 124px;
+        border-radius: 28px;
+        border: 2px solid rgba(255, 224, 102, 0.45);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      }
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .pill {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--gold);
+        background: rgba(255, 224, 102, 0.11);
+        border: 1px solid rgba(255, 224, 102, 0.34);
+        border-radius: 999px;
+        padding: 4px 10px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.2;
+        color: #ffffff;
+      }
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 680px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(180deg, #ffe36e 0%, #eca719 100%);
+        color: #131b24;
+        font-weight: 800;
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(236, 167, 25, 0.28);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 15px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(15, 29, 46, 0.85);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .btn-secondary:hover {
+        border-color: var(--cyan);
+      }
+      .section-title {
+        margin: 38px 0 14px;
+        font-size: 22px;
+        color: var(--gold);
+      }
+      .eras-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .era-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .era-card img {
+        width: 100%;
+        aspect-ratio: 1320 / 2868;
+        object-fit: cover;
+        display: block;
+        background: #06101b;
+      }
+      .era-body {
+        padding: 12px 14px 14px;
+      }
+      .era-body h3 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        color: #ffffff;
+      }
+      .era-body p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .feat {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .feat h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        color: #ffffff;
+      }
+      .feat p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 42px;
+        padding-top: 20px;
+        border-top: 1px solid #1d324b;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer nav {
+        display: flex;
+        gap: 18px;
+      }
+      @media (max-width: 820px) {
+        .eras-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 620px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          justify-items: center;
+          padding: 24px 18px;
+        }
+        .pill-row,
+        .cta-row {
+          justify-content: center;
+        }
+        .features {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand-mini" href="./">
+          <img src="./media/icon.png" alt="Bridge Rush icon" />
+          <span data-i18n="brandShort">BRIDGE RUSH: ERA SIEGE</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh-Hans">简中</button>
+          <button class="lang-btn" data-lang="zh-Hant">繁中</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <img class="hero-icon" src="./media/icon.png" alt="Bridge Rush: Era Siege App Icon" />
+        <div>
+          <div class="pill-row">
+            <span class="pill" data-i18n="badgePrice">$6.99 Paid Full Edition</span>
+            <span class="pill" data-i18n="badgeNoAds">Zero Ads · Zero IAP</span>
+            <span class="pill" data-i18n="badgeOffline">iPhone · 100% Offline Campaign</span>
+          </div>
+          <h1 data-i18n="heroTitle">Bridge Rush: Era Siege</h1>
+          <p class="subtitle" data-i18n="heroSub">
+            The real bridge-assault squad shooter—no forced ads, no energy bars, and no paywalls. Slide across lanes with one thumb, flip penalty gates green, trigger tactical skills, and fight from Modern Viaducts to Orbital Motherships.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://apps.apple.com/app/id6838813534" target="_blank" rel="noopener">
+              <span data-i18n="ctaMain">Download on the App Store</span>
+            </a>
+            <a class="btn-secondary" href="https://apps.apple.com/us/app/bridge-rush-era-siege/id6838813534" target="_blank" rel="noopener">
+              <span data-i18n="ctaUS">US Store ($6.99)</span>
+            </a>
+            <a class="btn-secondary" href="https://apps.apple.com/hk/app/%E8%B7%A8%E6%B5%B7%E7%8B%82%E6%BD%AE/id6838813534" target="_blank" rel="noopener">
+              <span data-i18n="ctaHK">HK Store (HK$58)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="section-title" data-i18n="erasHeading">4 Distinct Eras · 21 Handcrafted Stages + Endless Bridge</h2>
+      <section class="eras-grid">
+        <article class="era-card">
+          <img src="./media/era_modern.jpg" alt="Modern Era gameplay" loading="lazy" />
+          <div class="era-body">
+            <h3 data-i18n="era1Title">1. Modern Era</h3>
+            <p data-i18n="era1Desc">Coastal viaduct hordes, explosive barrels, Gatling APCs, and mechanical harbor bosses.</p>
+          </div>
+        </article>
+        <article class="era-card">
+          <img src="./media/era_ancient.jpg" alt="Ancient Era gameplay" loading="lazy" />
+          <div class="era-body">
+            <h3 data-i18n="era2Title">2. Ancient Era</h3>
+            <p data-i18n="era2Desc">Cretaceous carnivore ferns, molten caldera bridges, glowing spores, and Magma Rex.</p>
+          </div>
+        </article>
+        <article class="era-card">
+          <img src="./media/era_mythic.jpg" alt="Mythic Era gameplay" loading="lazy" />
+          <div class="era-body">
+            <h3 data-i18n="era3Title">3. Mythic Era</h3>
+            <p data-i18n="era3Desc">Azure tidal skybridges, Tide Shrines, sea-fiend legions, and tsunami-calling Kraken.</p>
+          </div>
+        </article>
+        <article class="era-card">
+          <img src="./media/era_alien.jpg" alt="Alien Era gameplay" loading="lazy" />
+          <div class="era-body">
+            <h3 data-i18n="era4Title">4. Alien Era</h3>
+            <p data-i18n="era4Desc">Low-orbit starport rail bridges, energy pylons, and the Overlord Mothership finale.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="features">
+        <div class="feat">
+          <h3 data-i18n="f1Title">7 Multi-Phase Counter-Mechanic Bosses</h3>
+          <p data-i18n="f1Desc">Bait crab claws into bollards, wreck furnace nozzles, blind the Manta with strobe pads, shelter in Tide Shrines, and interrupt orbital cannons with timed Airstrikes.</p>
+        </div>
+        <div class="feat">
+          <h3 data-i18n="f2Title">Armory Upgrades & Tactical Chips</h3>
+          <p data-i18n="f2Desc">Equip Cryo Bombs, Overdrive Cores, Aegis Domes, Recon APCs, and roll build-defining Tactical Chips every clear—earned purely with in-game coins.</p>
+        </div>
+        <div class="feat">
+          <h3 data-i18n="f3Title">Built for iPhone Multi-Touch & Haptics</h3>
+          <p data-i18n="f3Desc">Steer smoothly with one thumb while firing skills with the other. Supports left/right skill dock layout, EN / 简中 / 繁中, and CoreHaptics feedback.</p>
+        </div>
+        <div class="feat">
+          <h3 data-i18n="f4Title">100% Offline Campaign + Game Center</h3>
+          <p data-i18n="f4Desc">Play all 21 campaign stages and Hardcore mode completely offline, and sync Endless Bridge high scores & 5 achievements when signed into Game Center.</p>
+        </div>
+      </section>
+
+      <footer>
+        <span>Bridge Rush: Era Siege · Bundle ID: com.ponydong.bridgerush</span>
+        <nav>
+          <a href="./support.html" data-i18n="navSupport">Support & FAQ</a>
+          <a href="./privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+          <a href="https://apps.apple.com/app/id6838813534" target="_blank" rel="noopener">App Store</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      const I18N = {
+        en: {
+          brandShort: 'BRIDGE RUSH: ERA SIEGE',
+          badgePrice: '$6.99 Paid Full Edition',
+          badgeNoAds: 'Zero Ads · Zero IAP',
+          badgeOffline: 'iPhone · 100% Offline Campaign',
+          heroTitle: 'Bridge Rush: Era Siege',
+          heroSub:
+            'The real bridge-assault squad shooter—no forced ads, no energy bars, and no paywalls. Slide across lanes with one thumb, flip penalty gates green, trigger tactical skills, and fight from Modern Viaducts to Orbital Motherships.',
+          ctaMain: 'Download on the App Store',
+          ctaUS: 'US Store ($6.99)',
+          ctaHK: 'HK Store (HK$58)',
+          erasHeading: '4 Distinct Eras · 21 Handcrafted Stages + Endless Bridge',
+          era1Title: '1. Modern Era',
+          era1Desc: 'Coastal viaduct hordes, explosive barrels, Gatling APCs, and mechanical harbor bosses.',
+          era2Title: '2. Ancient Era',
+          era2Desc: 'Cretaceous carnivore ferns, molten caldera bridges, glowing spores, and Magma Rex.',
+          era3Title: '3. Mythic Era',
+          era3Desc: 'Azure tidal skybridges, Tide Shrines, sea-fiend legions, and tsunami-calling Kraken.',
+          era4Title: '4. Alien Era',
+          era4Desc: 'Low-orbit starport rail bridges, energy pylons, and the Overlord Mothership finale.',
+          f1Title: '7 Multi-Phase Counter-Mechanic Bosses',
+          f1Desc:
+            'Bait crab claws into bollards, wreck furnace nozzles, blind the Manta with strobe pads, shelter in Tide Shrines, and interrupt orbital cannons with timed Airstrikes.',
+          f2Title: 'Armory Upgrades & Tactical Chips',
+          f2Desc:
+            'Equip Cryo Bombs, Overdrive Cores, Aegis Domes, Recon APCs, and roll build-defining Tactical Chips every clear—earned purely with in-game coins.',
+          f3Title: 'Built for iPhone Multi-Touch & Haptics',
+          f3Desc:
+            'Steer smoothly with one thumb while firing skills with the other. Supports left/right skill dock layout, EN / 简中 / 繁中, and CoreHaptics feedback.',
+          f4Title: '100% Offline Campaign + Game Center',
+          f4Desc:
+            'Play all 21 campaign stages and Hardcore mode completely offline, and sync Endless Bridge high scores & 5 achievements when signed into Game Center.',
+          navSupport: 'Support & FAQ',
+          navPrivacy: 'Privacy Policy',
+        },
+        'zh-Hans': {
+          brandShort: '跨海狂潮 · BRIDGE RUSH',
+          badgePrice: '一次性买断完整版 · 无二次收费',
+          badgeNoAds: '零广告 · 零内购',
+          badgeOffline: 'iPhone 专属 · 主线纯离线畅玩',
+          heroTitle: '跨海狂潮 (Bridge Rush: Era Siege)',
+          heroSub:
+            '真正能爽玩、绝无强迫弹窗广告的竖屏跨海刷兵射击单机！单指左右横移抢占倍增分流门、打爆油桶扫平敌潮、双指并发轰出核弹与空袭，从现代海堤一路打穿远古恐龙、神话海兽与外星星轨母舰。',
+          ctaMain: '前往 App Store 下载',
+          ctaUS: '美区商店 ($6.99)',
+          ctaHK: '港区商店 (HK$58)',
+          erasHeading: '四大时代 · 7 大章节 21 道主线关卡 + 无尽守桥',
+          era1Title: '1. 现代战区',
+          era1Desc: '海堤、油港与熄灯海峡：迎战加特林战车支援、爆破油桶并诱引东闸铁甲蟹卡桩破甲。',
+          era2Title: '2. 远古战区',
+          era2Desc: '食人蕨丛林与火山焦土桥：点爆毒孢囊减速敌潮，打断炽熔霸王龙狂暴冲撞。',
+          era3Title: '3. 神话战区',
+          era3Desc: '沧溟神桥与千丈潮汐决战：抢占避潮神龛躲避海啸，迎战遮天深海克苏鲁海皇。',
+          era4Title: '4. 外星战区',
+          era4Desc: '低轨道星港天桥决战：摧毁能量塔与防空矩阵，以空袭打断霸主母舰主炮齐射。',
+          f1Title: '7 场机制各异的章末大首领',
+          f1Desc:
+            '绝不是站桩对射：诱蟹钳卡防撞墩、拆倒炉号喷火口、踩反照板致盲盲灯鳐、进神龛抗海啸、用空袭打断外星母舰蓄力。',
+          f2Title: '战备货架与战术芯片构筑',
+          f2Desc:
+            '全凭过关金币购买强化与整备道具：急冻核弹、超载核心、偏导护膜、先遣装甲车，外加 6 种颠覆手感的高阶战术芯片。',
+          f3Title: '原生 iOS 双指并发 + 震动反馈',
+          f3Desc:
+            '单指丝滑走位的同时另一只手点放技能；支持左右手技能栏切换、繁简英三语及系统级 CoreHaptics 精准打击震感。',
+          f4Title: '主线纯离线 + Game Center 排行榜',
+          f4Desc:
+            '21 关战役与狂潮高难可完全离线单机游玩；联网登录 Apple Game Center 即可同步无尽守桥榜、累计歼敌榜与 5 项纪元成就。',
+          navSupport: '帮助与支持',
+          navPrivacy: '隐私政策',
+        },
+        'zh-Hant': {
+          brandShort: '跨海狂潮 · BRIDGE RUSH',
+          badgePrice: '一次性買斷完整版 · 無二次收費',
+          badgeNoAds: '零廣告 · 零內購',
+          badgeOffline: 'iPhone 專屬 · 主線純離線暢玩',
+          heroTitle: '跨海狂潮 (Bridge Rush: Era Siege)',
+          heroSub:
+            '真正好玩、絕無強制彈窗廣告的直向跨海刷兵射擊單機！單指左右滑動搶佔倍增分流門、引爆紅油桶橫掃敵潮、雙指並發轟出核彈與空襲，從現代海堤一路打穿遠古恐龍、神話海獸與外星星軌母艦。',
+          ctaMain: '前往 App Store 下載',
+          ctaUS: '美區商店 ($6.99)',
+          ctaHK: '港區商店 (HK$58)',
+          erasHeading: '四大時代 · 7 大章節 21 道主線關卡＋無盡守橋',
+          era1Title: '1. 現代戰區',
+          era1Desc: '海堤、油港與熄燈海峽：結合戰車火力支援與油桶清場，誘引鐵甲蟹卡樁破甲。',
+          era2Title: '2. 遠古戰區',
+          era2Desc: '食人蕨叢林與火山焦土橋：引爆高能孢囊牽制獸潮，瓦解熾熔霸王龍暴走衝鋒。',
+          era3Title: '3. 神話戰區',
+          era3Desc: '滄溟神橋與千丈潮汐對決：進駐金頂避潮神龕抵禦海嘯，迎戰深海海皇。',
+          era4Title: '4. 外星戰區',
+          era4Desc: '低軌道星港軌橋決戰：壓制能量方尖碑並以空襲打斷霸主母艦毀滅主砲。',
+          f1Title: '7 場機制獨特的章末大首領',
+          f1Desc:
+            '告別無腦站樁：誘蟹鉗卡樁、拆雙噴口、反照板致盲、神龕避浪、空襲斷砲，每場都能打出 2.4 倍弱點爆發破防。',
+          f2Title: '戰備貨架與戰術晶片構築',
+          f2Desc:
+            '全憑過關金幣購置強化與支援：急凍核彈、超載核心、偏導護膜、先遣裝甲車與 6 種戰術晶片隨心搭配。',
+          f3Title: '原生 iOS 雙指並發＋震動回饋',
+          f3Desc:
+            '左手走位右手放技互不干擾；支援左右手技能欄切換、繁簡英三語及系統級 CoreHaptics 精準打擊觸感。',
+          f4Title: '主線純離線＋Game Center 排行榜',
+          f4Desc:
+            '21 關戰役與狂潮高難可完全離線單機遊玩；連線登入 Apple Game Center 即刻同步無盡守橋榜、累計殲敵榜與 5 項成就。',
+          navSupport: '幫助與支援',
+          navPrivacy: '隱私權政策',
+        },
+      };
+
+      function applyLang(lang) {
+        const dict = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+      });
+
+      const sys = (navigator.language || 'en').toLowerCase();
+      if (sys.startsWith('zh')) {
+        applyLang(sys.includes('hant') || sys.includes('tw') || sys.includes('hk') || sys.includes('mo') ? 'zh-Hant' : 'zh-Hans');
+      } else {
+        applyLang('en');
+      }
+    </script>
+  </body>
 </html>
